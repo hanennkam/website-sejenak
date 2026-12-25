@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { call, clock, longDate, photoData, whatsapp } from './api';
 import { Calendar } from './Calendar';
-import { API, DEPOSIT, EVENT_TYPES, OPEN_FROM, PACKAGES, PAYMENT } from './site';
+import { API, DEPOSIT, EVENT_TYPES, OPEN_FROM, PACKAGES, PAYMENT, WEEKEND_ONLY } from './site';
 
 interface BookingProps {
   packageId: string;
@@ -141,7 +141,8 @@ function BookingForm({ packageId, onPackage, frame, dates, onBooked, onStale }: 
       <div className="wide">
         <h3>{date ? longDate(date) : 'Pilih tarikh'}</h3>
         {early && <p>Tempahan dibuka untuk majlis mulai {longDate(OPEN_FROM)}.</p>}
-        <Calendar taken={dates.penuh} min={early ? OPEN_FROM : dates.min} max={dates.max} value={date} onPick={setDate} />
+        {WEEKEND_ONLY && <p>Sabtu dan Ahad sahaja.</p>}
+        <Calendar taken={dates.penuh} min={early ? OPEN_FROM : dates.min} max={dates.max} weekendOnly={WEEKEND_ONLY} value={date} onPick={setDate} />
       </div>
       <fieldset>
         <legend>Pakej</legend>

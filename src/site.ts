@@ -9,7 +9,10 @@ export const API: string =
   'https://script.google.com/macros/s/AKfycbz7bUlfuQ0qpscBH4dvHq1QZveMYgEmDaXl3yW8-S9J9t-OAjz4Mu0UsArwOXp01-dm/exec';
 
 // Tarikh majlis paling awal yang boleh ditempah. Kosongkan ('') untuk buka semua tarikh.
-export const OPEN_FROM: string = '2027-03-01';
+export const OPEN_FROM: string = '2027-03-20';
+
+// true: customer hanya boleh pilih Sabtu dan Ahad. Job hari biasa masih boleh ditambah sendiri di /kru.
+export const WEEKEND_ONLY: boolean = true;
 
 // Gambar DuitNow QR dalam folder public, contoh '/qr.png'. Selagi kosong, customer minta QR di WhatsApp.
 export const PAYMENT: { qr: string; name: string } = { qr: '/qr.png', name: 'Hanennkam Rise Ventures' };
@@ -60,6 +63,7 @@ export const STEPS = [
 ];
 
 export const FAQ = [
+  { q: 'Boleh tempah hari biasa?', a: 'Kami beroperasi pada Sabtu dan Ahad sahaja.' },
   { q: 'Majlis kurang 3 hari lagi, boleh tempah?', a: 'Tarikh dekat tak dibuka dalam calendar. WhatsApp kami dulu, kalau kru ada kami akan bantu.' },
   { q: 'Kawasan mana yang dicover?', a: 'Klang Valley, iaitu Kuala Lumpur, Putrajaya dan kawasan sekitarnya di Selangor. Majlis di luar Klang Valley, WhatsApp kami dulu.' },
   { q: 'Ada caj perjalanan?', a: 'Tiada dalam Klang Valley, harga pakej dah termasuk perjalanan. Luar Klang Valley ada caj transport ikut jarak. WhatsApp kami untuk sebut harga sebelum bayar deposit.' },
