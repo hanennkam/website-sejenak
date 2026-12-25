@@ -176,6 +176,9 @@ function BookingForm({ packageId, onPackage, frame, dates, onBooked, onStale }: 
         Lokasi (Klang Valley sahaja)
         <input name="lokasi" required maxLength={200} placeholder="Nama dewan dan bandar" />
       </label>
+      <p className="wide note">
+        Luar Klang Valley ada caj transport. <a href={whatsapp('Hi Sejenak, majlis saya di luar Klang Valley. Boleh bagi sebut harga?')}>WhatsApp dulu</a> sebelum tempah.
+      </p>
       <label className="wide">
         Nota (kalau ada)
         <textarea name="nota" rows={2} maxLength={500} />
@@ -232,7 +235,7 @@ function Payment({ booking: b, onChange, onNew }: { booking: Reservation; onChan
           {PAYMENT.qr ? (
             <>
               <img src={PAYMENT.qr} alt={`DuitNow QR ${PAYMENT.name}`} />
-              <p>Scan guna app bank, atau screenshot QR ni kalau anda guna phone yang sama.</p>
+              <p>Nama penerima: <b>{PAYMENT.name}</b>. Scan guna app bank, atau screenshot QR ni kalau anda guna phone yang sama.</p>
             </>
           ) : (
             <a className="btn" href={whatsapp(`Hi Sejenak, saya dah simpan tarikh ${longDate(b.tarikh)}. Boleh bagi QR untuk deposit RM${b.deposit}?`)}>

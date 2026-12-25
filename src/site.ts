@@ -5,10 +5,11 @@ export const WHATSAPP = '60168234659';
 export const WHATSAPP_LABEL = '016-823 4659';
 
 // URL Google Apps Script. Cara dapatkan: apps-script/README.md. Selagi kosong, customer dibawa ke WhatsApp.
-export const API: string = '';
+export const API: string =
+  'https://script.google.com/macros/s/AKfycbz7bUlfuQ0qpscBH4dvHq1QZveMYgEmDaXl3yW8-S9J9t-OAjz4Mu0UsArwOXp01-dm/exec';
 
 // Gambar DuitNow QR dalam folder public, contoh '/qr.png'. Selagi kosong, customer minta QR di WhatsApp.
-export const PAYMENT: { qr: string; name: string } = { qr: '', name: 'Sejenak Photobooth' };
+export const PAYMENT: { qr: string; name: string } = { qr: '/qr.png', name: 'Hanennkam Rise Ventures' };
 
 export const INSTAGRAM = 'sejenakphotobooth';
 
@@ -57,8 +58,8 @@ export const STEPS = [
 
 export const FAQ = [
   { q: 'Majlis kurang 3 hari lagi, boleh tempah?', a: 'Tarikh dekat tak dibuka dalam calendar. WhatsApp kami dulu, kalau kru ada kami akan bantu.' },
-  { q: 'Kawasan mana yang dicover?', a: 'Klang Valley sahaja, iaitu Kuala Lumpur, Putrajaya dan kawasan sekitarnya di Selangor.' },
-  { q: 'Ada caj perjalanan?', a: 'Tiada caj tambahan dalam Klang Valley. Harga pakej ialah harga penuh.' },
+  { q: 'Kawasan mana yang dicover?', a: 'Klang Valley, iaitu Kuala Lumpur, Putrajaya dan kawasan sekitarnya di Selangor. Majlis di luar Klang Valley, WhatsApp kami dulu.' },
+  { q: 'Ada caj perjalanan?', a: 'Tiada dalam Klang Valley, harga pakej dah termasuk perjalanan. Luar Klang Valley ada caj transport ikut jarak. WhatsApp kami untuk sebut harga sebelum bayar deposit.' },
   { q: 'Deposit boleh dapat balik?', a: 'Deposit tidak dikembalikan, sebab tarikh anda dikunci dan tidak dibuka untuk orang lain.' },
   { q: 'Berapa keping tetamu boleh cetak?', a: 'Tiada had sepanjang tempoh sewaan. Tetamu boleh masuk booth lebih daripada sekali.' },
 ];

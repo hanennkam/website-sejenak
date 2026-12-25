@@ -133,7 +133,8 @@ form fieldset, .wide { grid-column: 1 / -1; }
 .file:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
 .pay { display: grid; gap: 16px; justify-items: start; }
 .pay h3 { font: 400 30px/1.1 'Abril Fatface', Georgia, serif; }
-.pay img { width: 260px; border: 2px solid var(--ink); border-radius: 12px; }
+.note { margin-top: -8px; font-size: 15px; }
+.pay img { width: 300px; border: 2px solid var(--ink); border-radius: 12px; }
 .amount { color: var(--red); font: 400 64px/1 'Abril Fatface', Georgia, serif; }
 .link { padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
