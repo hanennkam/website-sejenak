@@ -1,8 +1,8 @@
 // Semua maklumat yang selalu berubah ada dalam fail ni.
 
-// Nombor WhatsApp bisnes, format antarabangsa tanpa "+" atau ruang. Contoh: '60123456789'
-// Selagi kosong, borang tempahan akan hantar customer ke Instagram DM.
-export const WHATSAPP = '';
+// Nombor WhatsApp bisnes, format antarabangsa tanpa "+" atau ruang.
+export const WHATSAPP = '60168234659';
+export const WHATSAPP_LABEL = '016-823 4659';
 
 export const INSTAGRAM = 'sejenakphotobooth';
 
@@ -50,7 +50,7 @@ export const STEPS = [
 ];
 
 export const FAQ = [
-  { q: 'Kawasan mana yang dicover?', a: 'Pahang dan Klang Valley. Untuk negeri lain di Semenanjung, hantar lokasi dulu dan kami semak.' },
+  { q: 'Kawasan mana yang dicover?', a: 'Klang Valley sahaja, iaitu Kuala Lumpur, Putrajaya dan kawasan sekitarnya di Selangor.' },
   { q: 'Ada caj perjalanan?', a: 'Bergantung pada lokasi. Jumlahnya akan ditulis dalam sebut harga sebelum anda bayar apa-apa.' },
   { q: 'Deposit boleh dapat balik?', a: 'Deposit tidak dikembalikan, sebab tarikh anda dikunci dan tidak dibuka untuk orang lain.' },
   { q: 'Berapa keping tetamu boleh cetak?', a: 'Tiada had sepanjang tempoh sewaan. Tetamu boleh masuk booth lebih daripada sekali.' },

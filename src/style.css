@@ -107,8 +107,6 @@ form fieldset, .wide { grid-column: 1 / -1; }
 .pick label { position: relative; display: grid; place-items: center; min-height: 54px; padding: 8px; border: 2px solid #d6d3e0; border-radius: 12px; text-align: center; cursor: pointer; }
 .pick label:has(:checked) { border-color: var(--ink); background: var(--pink); }
 .send { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
-.ready { padding: 18px; border-radius: 12px; background: #fdeafa; }
-pre { margin: 12px 0 18px; font: inherit; font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 40px; padding: 32px var(--side) 40px; background: var(--ink); color: #fff; }
 footer img { width: 120px; }

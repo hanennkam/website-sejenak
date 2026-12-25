@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Booking } from './Booking';
 import { Strip } from './Strip';
-import { DEPOSIT, FAQ, INCLUDED, INSTAGRAM, PACKAGES, PHOTOS, STEPS, THEMES } from './site';
+import { DEPOSIT, FAQ, INCLUDED, INSTAGRAM, PACKAGES, PHOTOS, STEPS, THEMES, WHATSAPP, WHATSAPP_LABEL } from './site';
 
 const photo = (name: string) => `/photos/${name}.jpg`;
 const instagram = `https://www.instagram.com/${INSTAGRAM}/`;
@@ -42,7 +42,7 @@ export function App() {
             </h1>
             <p>
               Tetamu posing, strip terus dicetak dan dibawa balik. Untuk majlis kahwin, rumah terbuka dan event
-              syarikat di Pahang dan Klang Valley.
+              syarikat di Klang Valley.
             </p>
             <div className="row">
               <a href="#tempah" className="btn">Semak tarikh</a>
@@ -163,7 +163,7 @@ export function App() {
             <h2 className="sticker">
               <span>Tarikh anda</span> <span>masih kosong?</span>
             </h2>
-            <p>Isi butiran majlis dan hantar pada kami. Semak tarikh adalah percuma.</p>
+            <p>Isi butiran majlis dan hantar di WhatsApp. Semak tarikh adalah percuma.</p>
           </div>
           <Booking packageId={packageId} onPackage={setPackageId} frame={frame} />
         </section>
@@ -171,7 +171,8 @@ export function App() {
 
       <footer>
         <img src="/logo.svg" alt="" width={1146} height={648} />
-        <p>Pahang dan Klang Valley</p>
+        <p>Klang Valley</p>
+        <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener noreferrer">WhatsApp {WHATSAPP_LABEL}</a>
         <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram @{INSTAGRAM}</a>
       </footer>
     </>

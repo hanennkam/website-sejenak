@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { DEPOSIT, EVENT_TYPES, INSTAGRAM, PACKAGES, WHATSAPP } from './site';
+import { DEPOSIT, EVENT_TYPES, PACKAGES, WHATSAPP } from './site';
 
 interface BookingProps {
   packageId: string;
@@ -19,23 +19,10 @@ const readable = (iso: string) => iso.split('-').reverse().map(Number).join('/')
 
 export function Booking({ packageId, onPackage, frame }: BookingProps) {
   const [form, setForm] = useState({ name: '', date: '', type: EVENT_TYPES[0], place: '', notes: '' });
-  const [message, setMessage] = useState('');
-  const [copied, setCopied] = useState(false);
 
   const pkg = PACKAGES.find((p) => p.id === packageId) ?? PACKAGES[0];
-  const set = (key: keyof typeof form) => (e: { target: { value: string } }) => {
+  const set = (key: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm({ ...form, [key]: e.target.value });
-    setMessage('');
-  };
-
-  async function copy(text: string) {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
-  }
 
   function submit(e: FormEvent) {
     e.preventDefault();
@@ -51,12 +38,8 @@ export function Booking({ packageId, onPackage, frame }: BookingProps) {
       ...(form.notes.trim() ? [`Nota: ${form.notes.trim()}`] : []),
     ].join('\n');
 
-    if (WHATSAPP) {
-      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-      return;
-    }
-    setMessage(text);
-    void copy(text);
+    // Buka dalam tab yang sama: browser dalam app Instagram selalu block tab baru.
+    window.location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
   }
 
   return (
@@ -71,10 +54,7 @@ export function Booking({ packageId, onPackage, frame }: BookingProps) {
                 name="package"
                 value={p.id}
                 checked={p.id === pkg.id}
-                onChange={() => {
-                  onPackage(p.id);
-                  setMessage('');
-                }}
+                onChange={() => onPackage(p.id)}
               />
               <span>{p.hours} jam, RM{p.price}</span>
             </label>
@@ -109,22 +89,7 @@ export function Booking({ packageId, onPackage, frame }: BookingProps) {
         <p>
           Deposit untuk kunci tarikh: <b>RM{pkg.price * DEPOSIT}</b>
         </p>
-        <button className="btn">{WHATSAPP ? 'Hantar di WhatsApp' : 'Siapkan mesej'}</button>
-      </div>
-      <div className="wide" role="status">
-        {message && (
-          <div className="ready">
-            <p>
-              {copied
-                ? 'Mesej dah disalin. Buka Instagram dan paste dalam DM kami.'
-                : 'Salin mesej ni, lepas tu hantar dalam DM Instagram kami.'}
-            </p>
-            <pre>{message}</pre>
-            <a className="btn" href={`https://ig.me/m/${INSTAGRAM}`} target="_blank" rel="noopener noreferrer">
-              Buka Instagram DM
-            </a>
-          </div>
-        )}
+        <button className="btn">Hantar di WhatsApp</button>
       </div>
     </form>
   );
