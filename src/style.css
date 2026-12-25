@@ -46,7 +46,8 @@ nav a:not(.btn):hover { text-decoration: underline; }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4vw; height: clamp(560px, calc(100svh - 72px), 780px); padding-block: 0; background: var(--blue); color: #fff; overflow: hidden; }
 .words { align-self: center; }
-.hero h1 { font-size: clamp(46px, 6.3vw, 92px); }
+.hero h1 { font-size: clamp(42px, 5.7vw, 88px); }
+.hero h1 span { white-space: nowrap; }
 .words > p { max-width: 34em; margin: 44px 0 30px; font-size: 19px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; }
 .plain { font-weight: 600; }
