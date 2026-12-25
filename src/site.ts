@@ -4,6 +4,12 @@
 export const WHATSAPP = '60168234659';
 export const WHATSAPP_LABEL = '016-823 4659';
 
+// URL Google Apps Script. Cara dapatkan: apps-script/README.md. Selagi kosong, customer dibawa ke WhatsApp.
+export const API: string = '';
+
+// Gambar DuitNow QR dalam folder public, contoh '/qr.png'. Selagi kosong, customer minta QR di WhatsApp.
+export const PAYMENT: { qr: string; name: string } = { qr: '', name: 'Sejenak Photobooth' };
+
 export const INSTAGRAM = 'sejenakphotobooth';
 
 export const DEPOSIT = 0.5;
@@ -43,15 +49,16 @@ export const PHOTOS = [
 ];
 
 export const STEPS = [
-  { title: 'Hantar tarikh', text: 'Isi borang di bawah. Kami semak sama ada tarikh masih kosong.' },
-  { title: 'Bayar deposit 50%', text: 'Tarikh dikunci lepas deposit diterima. Bakinya dibayar sebelum atau pada hari majlis.' },
-  { title: 'Pilih design frame', text: 'Bagi nama dan tema majlis, kami siapkan frame untuk anda.' },
+  { title: 'Pilih tarikh', text: 'Calendar tunjuk tarikh yang masih kosong. Pilih satu dan isi butiran majlis.' },
+  { title: 'Bayar deposit 50%', text: 'Scan QR dan upload resit. Tarikh anda disimpan 24 jam sementara tunggu deposit.' },
+  { title: 'Tempahan disahkan', text: 'Kami semak bayaran dan siapkan design frame. Bakinya dibayar sebelum atau pada hari majlis.' },
   { title: 'Kru datang setup', text: 'Kru kami pasang booth, bantu tetamu dan kemas semula bila tamat.' },
 ];
 
 export const FAQ = [
+  { q: 'Majlis kurang 3 hari lagi, boleh tempah?', a: 'Tarikh dekat tak dibuka dalam calendar. WhatsApp kami dulu, kalau kru ada kami akan bantu.' },
   { q: 'Kawasan mana yang dicover?', a: 'Klang Valley sahaja, iaitu Kuala Lumpur, Putrajaya dan kawasan sekitarnya di Selangor.' },
-  { q: 'Ada caj perjalanan?', a: 'Bergantung pada lokasi. Jumlahnya akan ditulis dalam sebut harga sebelum anda bayar apa-apa.' },
+  { q: 'Ada caj perjalanan?', a: 'Tiada caj tambahan dalam Klang Valley. Harga pakej ialah harga penuh.' },
   { q: 'Deposit boleh dapat balik?', a: 'Deposit tidak dikembalikan, sebab tarikh anda dikunci dan tidak dibuka untuk orang lain.' },
   { q: 'Berapa keping tetamu boleh cetak?', a: 'Tiada had sepanjang tempoh sewaan. Tetamu boleh masuk booth lebih daripada sekali.' },
 ];

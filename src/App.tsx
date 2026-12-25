@@ -67,7 +67,7 @@ export function App() {
           </div>
           <div>
             <h2>Cuba design strip anda</h2>
-            <p>Pilih warna dan tulis nama majlis. Pilihan ni akan masuk sekali dalam mesej tempahan.</p>
+            <p>Pilih warna dan tulis nama majlis. Pilihan ni akan masuk sekali dalam tempahan anda.</p>
             <fieldset>
               <legend>Warna</legend>
               <div className="swatches">
@@ -163,7 +163,7 @@ export function App() {
             <h2 className="sticker">
               <span>Tarikh anda</span> <span>masih kosong?</span>
             </h2>
-            <p>Isi butiran majlis dan hantar di WhatsApp. Semak tarikh adalah percuma.</p>
+            <p>Tarikh yang bergaris dah diambil orang. Pilih yang kosong, bayar deposit, siap.</p>
           </div>
           <Booking packageId={packageId} onPackage={setPackageId} frame={frame} />
         </section>

@@ -1,5 +1,7 @@
-import { useState, type FormEvent } from 'react';
-import { DEPOSIT, EVENT_TYPES, PACKAGES, WHATSAPP } from './site';
+import { useEffect, useState, type FormEvent } from 'react';
+import { call, clock, longDate, photoData, whatsapp } from './api';
+import { Calendar } from './Calendar';
+import { API, DEPOSIT, EVENT_TYPES, PACKAGES, PAYMENT } from './site';
 
 interface BookingProps {
   packageId: string;
@@ -7,55 +9,144 @@ interface BookingProps {
   frame: string;
 }
 
-const pad = (n: number) => String(n).padStart(2, '0');
-
-function today() {
-  const d = new Date();
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+interface Dates {
+  penuh: string[];
+  min: string;
+  max: string;
 }
 
-// 2027-03-20 -> 20/3/2027
-const readable = (iso: string) => iso.split('-').reverse().map(Number).join('/');
+interface Reservation {
+  id: string;
+  tarikh: string;
+  mula: string;
+  tamat: string;
+  pakej: string;
+  harga: number;
+  deposit: number;
+  resit: number;
+  status: 'tunggu' | 'semak' | 'sah' | 'luput' | 'batal';
+  hold: number;
+}
 
-export function Booking({ packageId, onPackage, frame }: BookingProps) {
-  const [form, setForm] = useState({ name: '', date: '', type: EVENT_TYPES[0], place: '', notes: '' });
+const SAVED = 'sejenak-tempahan';
+const message = (e: unknown) => (e as Error).message;
 
+// Tempahan diingat dalam phone customer, dan dalam link supaya boleh dibuka di tempat lain.
+function savedId() {
+  try {
+    return new URLSearchParams(location.search).get('tempahan') ?? localStorage.getItem(SAVED) ?? '';
+  } catch {
+    return '';
+  }
+}
+
+function remember(id: string) {
+  try {
+    if (id) localStorage.setItem(SAVED, id);
+    else localStorage.removeItem(SAVED);
+  } catch {
+    // Mod private: link masih berfungsi
+  }
+  history.replaceState(null, '', id ? `?tempahan=${id}#tempah` : `${location.pathname}#tempah`);
+}
+
+export function Booking(props: BookingProps) {
+  const [reservation, setReservation] = useState<Reservation | null>(null);
+  const [dates, setDates] = useState<Dates | null>(null);
+  const [error, setError] = useState(API ? '' : 'offline');
+
+  const loadDates = () => call<Dates>('dates').then(setDates);
+
+  useEffect(() => {
+    if (!API) return;
+    const id = savedId();
+    if (id) call<Reservation>('booking', { id }).then(setReservation).catch(() => undefined);
+    loadDates().catch((e) => setError(message(e)));
+  }, []);
+
+  if (reservation) {
+    return (
+      <Payment
+        booking={reservation}
+        onChange={setReservation}
+        onNew={() => {
+          remember('');
+          setReservation(null);
+          void loadDates().catch(() => undefined);
+        }}
+      />
+    );
+  }
+  if (error) {
+    return (
+      <div className="panel">
+        <h3>Semak tarikh di WhatsApp</h3>
+        <p>Calendar tak dapat dibuka sekarang. Hantar tarikh dan lokasi majlis anda, kami akan reply.</p>
+        <a className="btn" href={whatsapp('Hi Sejenak, saya nak semak tarikh untuk photobooth.')}>Buka WhatsApp</a>
+      </div>
+    );
+  }
+  if (!dates) return <div className="panel" role="status"><p>Sekejap, tengah semak tarikh kosong...</p></div>;
+  return (
+    <BookingForm
+      {...props}
+      dates={dates}
+      onBooked={(r) => {
+        remember(r.id);
+        setReservation(r);
+      }}
+      onStale={() => void loadDates().catch(() => undefined)}
+    />
+  );
+}
+
+interface FormProps extends BookingProps {
+  dates: Dates;
+  onBooked: (r: Reservation) => void;
+  onStale: () => void;
+}
+
+function BookingForm({ packageId, onPackage, frame, dates, onBooked, onStale }: FormProps) {
+  const [date, setDate] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
   const pkg = PACKAGES.find((p) => p.id === packageId) ?? PACKAGES[0];
-  const set = (key: keyof typeof form) => (e: { target: { value: string } }) =>
-    setForm({ ...form, [key]: e.target.value });
 
-  function submit(e: FormEvent) {
+  // Orang lain mungkin dah ambil tarikh ni masa borang tengah diisi.
+  useEffect(() => {
+    if (dates.penuh.includes(date)) setDate('');
+  }, [dates, date]);
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const text = [
-      'Hi Sejenak, saya nak semak tarikh untuk photobooth.',
-      '',
-      `Nama: ${form.name.trim()}`,
-      `Tarikh: ${readable(form.date)}`,
-      `Majlis: ${form.type}`,
-      `Lokasi: ${form.place.trim()}`,
-      `Pakej: ${pkg.hours} jam (RM${pkg.price})`,
-      `Frame: ${frame}`,
-      ...(form.notes.trim() ? [`Nota: ${form.notes.trim()}`] : []),
-    ].join('\n');
-
-    // Buka dalam tab yang sama: browser dalam app Instagram selalu block tab baru.
-    window.location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+    const form = Object.fromEntries(new FormData(e.currentTarget));
+    if (!date) {
+      setError('Pilih tarikh dalam calendar dulu.');
+      return;
+    }
+    setBusy(true);
+    setError('');
+    try {
+      onBooked(await call<Reservation>('book', { ...form, setuju: form.setuju === 'on', tarikh: date, pakej: pkg.id, frame }));
+    } catch (err) {
+      setError(message(err));
+      setBusy(false);
+      onStale();
+    }
   }
 
   return (
-    <form onSubmit={submit}>
+    <form className="panel" onSubmit={submit}>
+      <div className="wide">
+        <h3>{date ? longDate(date) : 'Pilih tarikh'}</h3>
+        <Calendar taken={dates.penuh} min={dates.min} max={dates.max} value={date} onPick={setDate} />
+      </div>
       <fieldset>
         <legend>Pakej</legend>
         <div className="pick">
           {PACKAGES.map((p) => (
             <label key={p.id}>
-              <input
-                type="radio"
-                name="package"
-                value={p.id}
-                checked={p.id === pkg.id}
-                onChange={() => onPackage(p.id)}
-              />
+              <input type="radio" checked={p.id === pkg.id} onChange={() => onPackage(p.id)} />
               <span>{p.hours} jam, RM{p.price}</span>
             </label>
           ))}
@@ -63,34 +154,107 @@ export function Booking({ packageId, onPackage, frame }: BookingProps) {
       </fieldset>
       <label>
         Nama
-        <input id="name" required autoComplete="name" value={form.name} onChange={set('name')} />
+        <input name="nama" required maxLength={80} autoComplete="name" />
       </label>
       <label>
-        Tarikh majlis
-        <input id="date" type="date" required min={today()} value={form.date} onChange={set('date')} />
+        Nombor WhatsApp
+        <input name="phone" required type="tel" autoComplete="tel" placeholder="0123456789" />
       </label>
       <label>
         Jenis majlis
-        <select id="type" value={form.type} onChange={set('type')}>
+        <select name="majlis">
           {EVENT_TYPES.map((t) => (
             <option key={t}>{t}</option>
           ))}
         </select>
       </label>
       <label>
-        Lokasi
-        <input id="place" required placeholder="Nama dewan dan bandar" value={form.place} onChange={set('place')} />
+        Booth mula pukul
+        <input name="mula" type="time" required />
+      </label>
+      <label className="wide">
+        Lokasi (Klang Valley sahaja)
+        <input name="lokasi" required maxLength={200} placeholder="Nama dewan dan bandar" />
       </label>
       <label className="wide">
         Nota (kalau ada)
-        <textarea id="notes" rows={2} value={form.notes} onChange={set('notes')} />
+        <textarea name="nota" rows={2} maxLength={500} />
+      </label>
+      <label className="wide agree">
+        <input name="setuju" type="checkbox" required />
+        <span>Saya faham deposit tidak dikembalikan, dan tarikh hanya sah selepas deposit disahkan.</span>
       </label>
       <div className="wide send">
         <p>
-          Deposit untuk kunci tarikh: <b>RM{pkg.price * DEPOSIT}</b>
+          Deposit sekarang: <b>RM{pkg.price * DEPOSIT}</b>
         </p>
-        <button className="btn">Hantar di WhatsApp</button>
+        <button className="btn" disabled={busy}>{busy ? 'Menyimpan tarikh...' : 'Simpan tarikh ni'}</button>
       </div>
+      <p className="wide error" role="alert">{error}</p>
     </form>
+  );
+}
+
+const TITLE: Record<Reservation['status'], string> = {
+  tunggu: 'Tarikh disimpan untuk anda',
+  semak: 'Resit diterima, kami tengah semak',
+  sah: 'Tempahan anda dah sah',
+  luput: 'Masa simpanan dah tamat',
+  batal: 'Tempahan ni dibatalkan',
+};
+
+function Payment({ booking: b, onChange, onNew }: { booking: Reservation; onChange: (r: Reservation) => void; onNew: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const hold = new Date(b.hold);
+
+  async function upload(file?: File) {
+    if (!file) return;
+    setBusy(true);
+    setError('');
+    try {
+      onChange(await call<Reservation>('receipt', { id: b.id, gambar: await photoData(file) }));
+    } catch (e) {
+      setError(message(e));
+    }
+    setBusy(false);
+  }
+
+  return (
+    <div className="panel pay">
+      <h3>{TITLE[b.status]}</h3>
+      <p>
+        {longDate(b.tarikh)}, {clock(b.mula)} hingga {clock(b.tamat)}. Pakej {b.pakej}, RM{b.harga}.
+      </p>
+      {b.status === 'tunggu' && (
+        <>
+          <p className="amount">RM{b.deposit}</p>
+          {PAYMENT.qr ? (
+            <>
+              <img src={PAYMENT.qr} alt={`DuitNow QR ${PAYMENT.name}`} />
+              <p>Scan guna app bank, atau screenshot QR ni kalau anda guna phone yang sama.</p>
+            </>
+          ) : (
+            <a className="btn" href={whatsapp(`Hi Sejenak, saya dah simpan tarikh ${longDate(b.tarikh)}. Boleh bagi QR untuk deposit RM${b.deposit}?`)}>
+              Minta QR di WhatsApp
+            </a>
+          )}
+          <p>
+            Upload resit sebelum <b>{hold.getDate()}/{hold.getMonth() + 1}, {clock(`${hold.getHours()}:${hold.getMinutes()}`)}</b>. Lepas tu tarikh ni dibuka semula.
+          </p>
+          <label className="btn file">
+            {busy ? 'Menghantar resit...' : 'Upload resit'}
+            <input type="file" accept="image/*" disabled={busy} onChange={(e) => void upload(e.target.files?.[0])} />
+          </label>
+        </>
+      )}
+      {b.status === 'semak' && <p>Tarikh ni dah dikunci untuk anda. Kami akan WhatsApp bila bayaran disahkan, dan status di sini pun akan berubah.</p>}
+      {b.status === 'sah' && <p>Deposit diterima. Baki RM{b.harga - b.deposit} dibayar sebelum atau pada hari majlis. Kami akan WhatsApp untuk design frame.</p>}
+      <p className="error" role="alert">{error}</p>
+      <div className="row">
+        <a href={whatsapp(`Hi Sejenak, saya nak tanya tentang tempahan ${longDate(b.tarikh)}.`)}>Tanya di WhatsApp</a>
+        <button type="button" className="link" onClick={onNew}>Tempah tarikh lain</button>
+      </div>
+    </div>
   );
 }
