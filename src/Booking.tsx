@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { call, clock, longDate, photoData, whatsapp } from './api';
 import { Calendar } from './Calendar';
-import { API, DEPOSIT, EVENT_TYPES, PACKAGES, PAYMENT } from './site';
+import { API, DEPOSIT, EVENT_TYPES, OPEN_FROM, PACKAGES, PAYMENT } from './site';
 
 interface BookingProps {
   packageId: string;
@@ -110,6 +110,7 @@ function BookingForm({ packageId, onPackage, frame, dates, onBooked, onStale }: 
   const [date, setDate] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const early = OPEN_FROM > dates.min;
   const pkg = PACKAGES.find((p) => p.id === packageId) ?? PACKAGES[0];
 
   // Orang lain mungkin dah ambil tarikh ni masa borang tengah diisi.
@@ -139,7 +140,8 @@ function BookingForm({ packageId, onPackage, frame, dates, onBooked, onStale }: 
     <form className="panel" onSubmit={submit}>
       <div className="wide">
         <h3>{date ? longDate(date) : 'Pilih tarikh'}</h3>
-        <Calendar taken={dates.penuh} min={dates.min} max={dates.max} value={date} onPick={setDate} />
+        {early && <p>Tempahan dibuka untuk majlis mulai {longDate(OPEN_FROM)}.</p>}
+        <Calendar taken={dates.penuh} min={early ? OPEN_FROM : dates.min} max={dates.max} value={date} onPick={setDate} />
       </div>
       <fieldset>
         <legend>Pakej</legend>

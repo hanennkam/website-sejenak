@@ -8,6 +8,9 @@ export const WHATSAPP_LABEL = '016-823 4659';
 export const API: string =
   'https://script.google.com/macros/s/AKfycbz7bUlfuQ0qpscBH4dvHq1QZveMYgEmDaXl3yW8-S9J9t-OAjz4Mu0UsArwOXp01-dm/exec';
 
+// Tarikh majlis paling awal yang boleh ditempah. Kosongkan ('') untuk buka semua tarikh.
+export const OPEN_FROM: string = '2027-03-01';
+
 // Gambar DuitNow QR dalam folder public, contoh '/qr.png'. Selagi kosong, customer minta QR di WhatsApp.
 export const PAYMENT: { qr: string; name: string } = { qr: '/qr.png', name: 'Hanennkam Rise Ventures' };
 
