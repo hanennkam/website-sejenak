@@ -4,7 +4,7 @@
 export const SITE_URL = 'https://sejenak.vercel.app';
 
 // Kod dari Google Search Console (kaedah "HTML tag"), bahagian content="..." sahaja.
-export const GOOGLE_VERIFICATION: string = '';
+export const GOOGLE_VERIFICATION: string = 'eZRarqy0L4Ud2ax3W5sOAzkKhhLEPr9lyilX8ab_YiY';
 
 // Nombor WhatsApp bisnes, format antarabangsa tanpa "+" atau ruang.
 export const WHATSAPP = '60168234659';
