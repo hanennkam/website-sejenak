@@ -74,9 +74,9 @@ export function seo(): Plugin {
         { injectTo: 'head', tag: 'link', attrs: { rel: 'canonical', href: `${SITE_URL}/` } },
         { injectTo: 'head', tag: 'meta', attrs: { property: 'og:url', content: `${SITE_URL}/` } },
         { injectTo: 'head', tag: 'meta', attrs: { property: 'og:image', content: `${SITE_URL}/og.jpg` } },
-        ...(GOOGLE_VERIFICATION ? [{ injectTo: 'head', tag: 'meta', attrs: { name: 'google-site-verification', content: GOOGLE_VERIFICATION } }] : []),
         { injectTo: 'head', tag: 'script', attrs: { type: 'application/ld+json' }, children: json(facts(page.site)) },
       ];
+      if (GOOGLE_VERIFICATION) tags.push({ injectTo: 'head', tag: 'meta', attrs: { name: 'google-site-verification', content: GOOGLE_VERIFICATION } });
       return { html: html.replace('<!--app-->', () => page.html), tags };
     },
     generateBundle() {
