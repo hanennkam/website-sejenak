@@ -180,7 +180,7 @@ function BookingForm({ packageId, onPackage, frame, dates, onBooked, onStale }: 
         <input name="lokasi" required maxLength={200} placeholder="Nama dewan dan bandar" />
       </label>
       <p className="wide note">
-        Luar Klang Valley ada caj transport. <a href={whatsapp('Hi Sejenak, majlis saya di luar Klang Valley. Boleh bagi sebut harga?')}>WhatsApp dulu</a> sebelum tempah.
+        Majlis di Ipoh atau luar Klang Valley ada caj transport. <a href={whatsapp('Hi Sejenak, majlis saya di luar Klang Valley. Boleh bagi sebut harga?')}>WhatsApp dulu</a> sebelum tempah.
       </p>
       <label className="wide">
         Nota (kalau ada)

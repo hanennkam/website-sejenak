@@ -171,7 +171,7 @@ export function App() {
 
       <footer>
         <img src="/logo.svg" alt="" width={1146} height={648} />
-        <p>Klang Valley</p>
+        <p>Klang Valley, dan Ipoh atas permintaan</p>
         <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener noreferrer">WhatsApp {WHATSAPP_LABEL}</a>
         <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram @{INSTAGRAM}</a>
       </footer>

@@ -73,8 +73,8 @@ export const FAQ = [
   { q: 'Berapa harga sewa photobooth?', a: `RM${PACKAGES[0].price} untuk ${PACKAGES[0].hours} jam atau RM${PACKAGES[1].price} untuk ${PACKAGES[1].hours} jam. Dua-dua termasuk cetakan tanpa had, design frame, salinan digital dan 2 kru.` },
   { q: 'Boleh tempah hari biasa?', a: 'Kami beroperasi pada Sabtu dan Ahad sahaja.' },
   { q: 'Majlis kurang 3 hari lagi, boleh tempah?', a: 'Tarikh dekat tak dibuka dalam calendar. WhatsApp kami dulu, kalau kru ada kami akan bantu.' },
-  { q: 'Kawasan mana yang dicover?', a: 'Klang Valley, iaitu Kuala Lumpur, Putrajaya dan kawasan sekitarnya di Selangor. Majlis di luar Klang Valley, WhatsApp kami dulu.' },
-  { q: 'Ada caj perjalanan?', a: 'Tiada dalam Klang Valley, harga pakej dah termasuk perjalanan. Luar Klang Valley ada caj transport ikut jarak. WhatsApp kami untuk sebut harga sebelum bayar deposit.' },
+  { q: 'Kawasan mana yang dicover?', a: 'Klang Valley, iaitu Kuala Lumpur, Putrajaya dan kawasan sekitarnya di Selangor. Ipoh pun boleh, dengan caj transport. Kawasan lain, WhatsApp kami dulu.' },
+  { q: 'Ada caj perjalanan?', a: 'Tiada dalam Klang Valley, harga pakej dah termasuk perjalanan. Ipoh dan kawasan lain di luar Klang Valley ada caj transport ikut jarak. WhatsApp kami untuk sebut harga sebelum bayar deposit.' },
   { q: 'Deposit boleh dapat balik?', a: 'Deposit tidak dikembalikan, sebab tarikh anda dikunci dan tidak dibuka untuk orang lain.' },
   { q: 'Berapa keping tetamu boleh cetak?', a: 'Tiada had sepanjang tempoh sewaan. Tetamu boleh masuk booth lebih daripada sekali.' },
 ];

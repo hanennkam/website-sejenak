@@ -20,7 +20,7 @@ const facts = (s: Site) => ({
       image: [`${s.SITE_URL}/og.jpg`, ...s.PHOTOS.slice(0, 3).map((p) => s.SITE_URL + p.src)],
       telephone: `+${s.WHATSAPP}`,
       priceRange: `RM${s.PACKAGES[0].price} - RM${s.PACKAGES[s.PACKAGES.length - 1].price}`,
-      areaServed: ['Klang Valley', 'Kuala Lumpur', 'Putrajaya', 'Selangor'],
+      areaServed: ['Klang Valley', 'Kuala Lumpur', 'Putrajaya', 'Selangor', 'Ipoh'],
       sameAs: [`https://www.instagram.com/${s.INSTAGRAM}/`],
       makesOffer: s.PACKAGES.map((p) => ({
         '@type': 'Offer',
