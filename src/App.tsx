@@ -96,7 +96,7 @@ export function App() {
         </section>
 
         <section className="packages" id="pakej">
-          <h2>Dua pakej, isi yang sama</h2>
+          <h2>Dua pakej sewa photobooth, isi yang sama</h2>
           <div className="prices">
             {PACKAGES.map((p) => (
               <article key={p.id}>

@@ -13,6 +13,7 @@ const facts = (s: Site) => ({
       '@type': 'LocalBusiness',
       '@id': `${s.SITE_URL}/#bisnes`,
       name: 'Sejenak Photobooth',
+      alternateName: 'Sejenak',
       description: 'Sewa photobooth dengan kru untuk majlis kahwin, rumah terbuka dan event syarikat.',
       url: `${s.SITE_URL}/`,
       logo: `${s.SITE_URL}/sejenak-avatar.jpg`,
@@ -31,6 +32,7 @@ const facts = (s: Site) => ({
     {
       '@type': 'WebSite',
       name: 'Sejenak Photobooth',
+      alternateName: 'Sejenak',
       url: `${s.SITE_URL}/`,
       inLanguage: 'ms',
       publisher: { '@id': `${s.SITE_URL}/#bisnes` },

@@ -69,6 +69,8 @@ export const STEPS = [
 ];
 
 export const FAQ = [
+  { q: 'Apa itu Sejenak Photobooth?', a: 'Sejenak ialah servis sewa photobooth untuk majlis kahwin, rumah terbuka, hari jadi dan event syarikat. Kru kami datang setup booth, tetamu bergambar, dan strip dicetak terus untuk dibawa balik.' },
+  { q: 'Berapa harga sewa photobooth?', a: `RM${PACKAGES[0].price} untuk ${PACKAGES[0].hours} jam atau RM${PACKAGES[1].price} untuk ${PACKAGES[1].hours} jam. Dua-dua termasuk cetakan tanpa had, design frame, salinan digital dan 2 kru.` },
   { q: 'Boleh tempah hari biasa?', a: 'Kami beroperasi pada Sabtu dan Ahad sahaja.' },
   { q: 'Majlis kurang 3 hari lagi, boleh tempah?', a: 'Tarikh dekat tak dibuka dalam calendar. WhatsApp kami dulu, kalau kru ada kami akan bantu.' },
   { q: 'Kawasan mana yang dicover?', a: 'Klang Valley, iaitu Kuala Lumpur, Putrajaya dan kawasan sekitarnya di Selangor. Majlis di luar Klang Valley, WhatsApp kami dulu.' },
