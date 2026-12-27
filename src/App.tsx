@@ -41,8 +41,8 @@ export function App() {
               <span>Photobooth</span> <span>untuk majlis</span> <span>anda</span>
             </h1>
             <p>
-              Tetamu posing, strip terus dicetak dan dibawa balik. Untuk majlis kahwin, rumah terbuka dan event
-              syarikat di Klang Valley.
+              Sewa Sejenak Photobooth untuk majlis kahwin, rumah terbuka dan event syarikat di Klang Valley. Tetamu
+              posing, strip terus dicetak dan dibawa balik.
             </p>
             <div className="row">
               <a href="#tempah" className="btn">Semak tarikh</a>

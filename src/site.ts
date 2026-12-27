@@ -1,5 +1,11 @@
 // Semua maklumat yang selalu berubah ada dalam fail ni.
 
+// Alamat website, tanpa "/" di hujung. Google, sitemap dan gambar share semua ikut alamat ni.
+export const SITE_URL = 'https://sejenak.vercel.app';
+
+// Kod dari Google Search Console (kaedah "HTML tag"), bahagian content="..." sahaja.
+export const GOOGLE_VERIFICATION: string = '';
+
 // Nombor WhatsApp bisnes, format antarabangsa tanpa "+" atau ruang.
 export const WHATSAPP = '60168234659';
 export const WHATSAPP_LABEL = '016-823 4659';

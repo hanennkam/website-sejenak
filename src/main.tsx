@@ -5,7 +5,9 @@ import '@fontsource-variable/figtree/wght.css';
 import './style.css';
 import { App } from './App';
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+// HTML dah siap ditulis masa build (seo.ts), React cuma sambung.
+ReactDOM.hydrateRoot(
+  document.getElementById('root')!,
   <React.StrictMode>
     <App />
   </React.StrictMode>,
